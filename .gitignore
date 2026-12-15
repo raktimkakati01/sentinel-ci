@@ -10,4 +10,3 @@
 *.env
 
 # Local test pipelines pointing at employer repos (kept on disk, not published)
-/examples/vantage/
