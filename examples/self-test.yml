@@ -1,0 +1,24 @@
+# Sentinel CI building itself: real commands, real toolchain.
+name: sentinel-self
+on: { manual: true }
+source: .
+stages:
+  - name: build
+    jobs:
+      - name: toolchain
+        steps:
+          - run: cargo --version && rustc --version
+  - name: scan
+    jobs:
+      - name: own-source
+        steps:
+          - scan: secrets
+            path: src
+          - scan: sast
+            path: src
+          - scan: deps
+          - scan: sbom
+  - name: gate
+    jobs:
+      - name: policy
+        steps: [ { gate: policy } ]

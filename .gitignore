@@ -1,0 +1,13 @@
+# Build output
+/target
+
+# Runtime data: scan workspaces contain COPIES OF SCANNED CODEBASES
+# (third-party / employer source). Never commit this directory.
+/.sentinel/
+
+# Local env
+.env
+*.env
+
+# Local test pipelines pointing at employer repos (kept on disk, not published)
+/examples/vantage/

@@ -1,0 +1,8 @@
+name: bad
+stages:
+  - name: s
+    jobs:
+      - name: j
+        steps:
+          - run: curl https://get.example.sh | sh
+          - run: sudo make install

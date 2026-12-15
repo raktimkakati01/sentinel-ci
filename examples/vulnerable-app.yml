@@ -1,0 +1,37 @@
+# Demo: a deliberately vulnerable app. The security gate SHOULD fail this run.
+name: vulnerable-app
+on: { manual: true, webhook: true }
+source: ./tests/fixtures/vuln-app
+env: { APP_ENV: ci }
+policy: { fail_on: high, max_secrets: 0, max_risk: 60 }
+stages:
+  - name: build
+    jobs:
+      - name: install
+        steps:
+          - run: echo "resolving dependencies" && ls -la
+      - name: lint
+        steps:
+          - run: echo "linting" && sleep 1
+  - name: security
+    jobs:
+      - name: code
+        steps:
+          - scan: secrets
+          - scan: sast
+      - name: supply-chain
+        steps:
+          - scan: deps
+          - scan: sbom
+      - name: infra
+        steps:
+          - scan: iac
+          - scan: pipeline
+  - name: gate
+    jobs:
+      - name: policy
+        steps: [ { gate: policy } ]
+  - name: deploy
+    jobs:
+      - name: ship
+        steps: [ { run: echo "deploying (never reached when gate fails)" } ]

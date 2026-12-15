@@ -1,0 +1,32 @@
+# Showcase of the v0.3 CI features. Runs against a bundled fixture; needs no external tools.
+name: ci-showcase
+source: tests/fixtures/clean-app
+on: { manual: true, pull_requests: true }
+# Fail only on findings that are NEW since the previous run of this pipeline (legacy debt won't block you).
+policy: { fail_on: high, max_secrets: 0, new_only: true }
+stages:
+  - name: test
+    jobs:
+      - name: unit
+        matrix: { runtime: ["18", "20", "22"], os: [debian, alpine] }   # 6 parallel jobs
+        steps:
+          - run: echo "testing on ${{ matrix.os }} with runtime ${{ matrix.runtime }}"
+  - name: build
+    jobs:
+      - name: bundle
+        steps:
+          - run: "[ -d deps ] && echo restored-from-cache || (mkdir deps && echo v1 > deps/lock)"
+            cache: { key: "deps-{{ checksum package.json }}", paths: [deps] }
+          - run: mkdir -p dist && echo "build $(date +%s)" > dist/release.txt
+            artifacts: ["dist/*.txt"]
+  - name: security
+    jobs:
+      - name: scans
+        steps: [ { scan: secrets }, { scan: sast }, { scan: deps } ]
+  - name: deploy
+    jobs:
+      - name: production
+        steps:
+          - approval: "Deploy this build to production?"
+          - run: echo "deploying…"
+            when: { trigger: [manual, webhook] }      # never from a pull request

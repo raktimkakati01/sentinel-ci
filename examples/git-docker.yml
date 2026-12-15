@@ -1,0 +1,25 @@
+# Git checkout + containerised steps + signed-webhook + Slack-style notification.
+# Replace the url with your repo. For private repos use https://x-access-token:${GIT_TOKEN}@github.com/... with GIT_TOKEN
+# stored on the Secrets page. Create the GH_WEBHOOK_SECRET secret and use the same value in the GitHub webhook settings.
+name: git-docker
+on: { webhook: true, webhook_secret: GH_WEBHOOK_SECRET, branches: [main] }
+git: { url: "https://github.com/your-org/your-repo.git", branch: main }
+image: debian:bookworm-slim          # every run: step executes in this container
+policy: { fail_on: high, max_secrets: 0 }
+notify: { url: "http://127.0.0.1:9/never", on: failure }   # point at a Slack/Teams incoming webhook
+stages:
+  - name: build
+    jobs:
+      - name: container
+        steps:
+          - run: . /etc/os-release && echo "building inside $PRETTY_NAME" && ls
+          - run: echo "no network here" && (getent hosts example.com >/dev/null && echo reachable || echo isolated)
+            network: false
+  - name: security
+    jobs:
+      - name: scans
+        steps: [ { scan: secrets }, { scan: sast }, { scan: deps }, { scan: iac }, { scan: sbom } ]
+  - name: gate
+    jobs:
+      - name: policy
+        steps: [ { gate: policy } ]

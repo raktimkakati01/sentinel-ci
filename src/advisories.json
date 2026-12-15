@@ -1,0 +1,19 @@
+[
+ {"id":"CVE-2019-10744","eco":"npm","pkg":"lodash","fixed":"4.17.12","sev":"critical","summary":"Prototype pollution in defaultsDeep"},
+ {"id":"CVE-2021-23337","eco":"npm","pkg":"lodash","fixed":"4.17.21","sev":"high","summary":"Command injection via template"},
+ {"id":"CVE-2021-44906","eco":"npm","pkg":"minimist","fixed":"1.2.6","sev":"critical","summary":"Prototype pollution"},
+ {"id":"CVE-2021-3749","eco":"npm","pkg":"axios","fixed":"0.21.2","sev":"high","summary":"ReDoS in trim"},
+ {"id":"CVE-2022-24999","eco":"npm","pkg":"express","fixed":"4.17.3","sev":"high","summary":"qs prototype pollution via express"},
+ {"id":"CVE-2022-23529","eco":"npm","pkg":"jsonwebtoken","fixed":"9.0.0","sev":"high","summary":"Insecure key retrieval / RCE via crafted secret"},
+ {"id":"CVE-2022-0235","eco":"npm","pkg":"node-fetch","fixed":"2.6.7","sev":"high","summary":"Exposure of sensitive headers on redirect"},
+ {"id":"CVE-2022-34265","eco":"pypi","pkg":"django","fixed":"3.2.14","sev":"critical","summary":"SQL injection in Trunc/Extract"},
+ {"id":"CVE-2023-30861","eco":"pypi","pkg":"flask","fixed":"2.2.5,2.3.2","sev":"high","summary":"Session cookie disclosure via caching proxy"},
+ {"id":"CVE-2023-32681","eco":"pypi","pkg":"requests","fixed":"2.31.0","sev":"medium","summary":"Proxy-Authorization header leak"},
+ {"id":"CVE-2020-14343","eco":"pypi","pkg":"pyyaml","fixed":"5.4","sev":"critical","summary":"Arbitrary code execution in full_load"},
+ {"id":"CVE-2021-33503","eco":"pypi","pkg":"urllib3","fixed":"1.26.5","sev":"high","summary":"ReDoS in URL authority parsing"},
+ {"id":"CVE-2020-28493","eco":"pypi","pkg":"jinja2","fixed":"2.11.3","sev":"medium","summary":"ReDoS in urlize"},
+ {"id":"RUSTSEC-2021-0003","eco":"cargo","pkg":"smallvec","fixed":"1.6.1","sev":"high","summary":"Buffer overflow in insert_many"},
+ {"id":"CVE-2022-24713","eco":"cargo","pkg":"regex","fixed":"1.5.5","sev":"high","summary":"ReDoS via crafted regex"},
+ {"id":"RUSTSEC-2020-0071","eco":"cargo","pkg":"time","fixed":"0.2.23","sev":"medium","summary":"Potential segfault in localtime_r"},
+ {"id":"CVE-2022-41723","eco":"go","pkg":"golang.org/x/net","fixed":"0.7.0","sev":"high","summary":"HTTP/2 HPACK decoder DoS"}
+]

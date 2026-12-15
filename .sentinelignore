@@ -1,0 +1,4 @@
+# Deliberately vulnerable fixtures used by the test harness
+tests/fixtures/
+docs/
+tests/

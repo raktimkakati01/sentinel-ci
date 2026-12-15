@@ -1,0 +1,30 @@
+# Demo: a hardened app. Everything passes, the run is attested.
+name: clean-app
+on: { manual: true, webhook: true, interval_secs: 3600 }
+source: ./tests/fixtures/clean-app
+policy: { fail_on: high, max_secrets: 0 }
+stages:
+  - name: build
+    jobs:
+      - name: compile
+        steps:
+          - run: echo "compiling..." && sleep 1 && echo "ok"
+  - name: test
+    jobs:
+      - name: unit
+        steps: [ { run: "echo 'running 42 tests' && sleep 1 && echo 'test result: ok'" } ]
+      - name: integration
+        steps: [ { run: "echo 'running 7 tests' && sleep 2 && echo 'test result: ok'", retries: 1 } ]
+  - name: security
+    jobs:
+      - name: scans
+        steps:
+          - scan: secrets
+          - scan: sast
+          - scan: deps
+          - scan: iac
+          - scan: sbom
+  - name: gate
+    jobs:
+      - name: policy
+        steps: [ { gate: policy } ]

@@ -1,0 +1,4 @@
+django==3.2.10
+flask==2.3.0
+pyyaml==5.3
+requests==2.31.0
