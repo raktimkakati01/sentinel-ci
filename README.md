@@ -170,3 +170,7 @@ Earlier limitations still apply:
 - **Attestation key lives in the DB by default**, so someone who can both edit the DB *and* read the key can re-sign history. Use `SENTINEL_KEY` to separate them. Secrets are stored unencrypted in SQLite.
 - The webhook endpoint is rate-unlimited (set `webhook_secret` so only signed requests trigger runs); put the server behind TLS/a reverse proxy. Dashboard tokens in `?token=` (SSE only) can appear in proxy logs.
 - No artifact storage, build caching or matrix builds; notifications are generic webhooks (Slack-compatible), not native Slack/email.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
